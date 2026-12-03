@@ -19,4 +19,21 @@ class Image extends Model
         Storage::makeDirectory($subFolder);
         return $subFolder;
     }
+        public static function getDimension($image){
+        [$width,$height]=getimagesize(Storage::path($image));
+        return $width .'x'. $height;
+    }
+
+    public function scopePublished($query) {
+        return $query->where('is_published',true);
+    }
+
+    function fileUrl(){
+        return Storage::url($this->file);
+    }
+
+    function permalink(){
+        return route('images.show', $this->slug);
+    }
+
 }
