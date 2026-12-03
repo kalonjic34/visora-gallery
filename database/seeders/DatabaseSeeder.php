@@ -21,10 +21,13 @@ class DatabaseSeeder extends Seeder
         foreach($images as $image){
             if(strpos($image,".DS_Store")) continue;
             Image::factory()->create([
-                'file'=>$image
+                'file'=>$image,
+                'dimension'=>Image::getDimension($image),
+                'is_published'=>true
             ]);
         }
         
 
     }
+
 }
