@@ -11,6 +11,7 @@ class Image extends Model
 {
     /** @use HasFactory<ImageFactory> */
     use HasFactory;
+    protected $fillable = ['title', 'slug', 'file', 'dimension', 'user_id', 'is_published','slug'];
 
 
     public static function makeDirectory()
@@ -33,7 +34,10 @@ class Image extends Model
     }
 
     function permalink(){
-        return route('images.show', $this->slug);
+        return $this->slug ? route('images.show', $this->slug) :'#';
+    }
+    function route($method, $key='id'){
+        return route("images.{$method}",$this->$key);
     }
 
 }
