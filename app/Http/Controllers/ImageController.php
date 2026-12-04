@@ -28,5 +28,9 @@ class ImageController extends Controller
         $image->update($request->get_data());
         return to_route('images.index')->with('message', 'Image updated successfully.');
     }
+    public function destroy(Image $image){
+        $image->delete();
+        return to_route('images.index')->with('message', 'Image deleted successfully.');
+    }
 
 }
