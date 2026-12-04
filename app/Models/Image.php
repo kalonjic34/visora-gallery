@@ -40,4 +40,31 @@ class Image extends Model
         return route("images.{$method}",$this->$key);
     }
 
+     function get_slug(){
+        $slug = str($this->title)->slug();
+        $numSlugFound = static::where('slug','regexp',"^".$slug. "(-[0-9])?")->count();
+        if($numSlugFound>0){
+            return $slug."-".$numSlugFound-1;
+        }
+        return $slug;
+    }
+
+    protected static function booted(){
+        static::creating(function($image){
+            if($image->title){
+                $image->slug=$image->get_slug();
+                $image->is_published=true;
+            }
+        });
+        static::updating(function($image){
+            if($image->title && !$image->slug){
+                $image->slug=$image->get_slug();
+                $image->is_published=true;
+            }
+        });
+        static::deleted(function($image){
+            Storage::delete($image->file);
+        });
+    }
+
 }
