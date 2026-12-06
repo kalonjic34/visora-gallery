@@ -16,5 +16,9 @@
         {{ $component->icon() }}
         <p class="mb-0">data has been removed {{ $component->link('Undo') }} </p>
     </x-alert>
+    <x-form action="/images" method="POST">
+        <input type="text" name="name" id="">
+        <button type="submit">submit</button>
+    </x-form>
     </body>
 </html>
