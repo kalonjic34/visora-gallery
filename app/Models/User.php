@@ -29,4 +29,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    function images(){
+        return $this->hasMany(Image::class);
+    }
+    function get_images_count(){
+        $imagesCount = $this->images()->published()->count();
+        return $imagesCount .' '. str()->plural('image',$imagesCount);
+    }
 }
