@@ -80,7 +80,20 @@ class ImageRequest extends FormRequest
 
     }
 
+    protected function get_slug(string $title, ?Image $ignore = null): string
+    {
+        $baseSlug = Str::slug($title) ?: 'image';
+        $slug = $baseSlug;
+        $suffix = 1;
 
+        while (Image::where('slug', $slug)
+            ->when($ignore, fn ($query) => $query->where('id', '!=', $ignore->id))
+            ->exists()) {
+            $slug = $baseSlug.'-'.$suffix++;
+        }
+
+        return $slug;
+    }
 }
 
 
