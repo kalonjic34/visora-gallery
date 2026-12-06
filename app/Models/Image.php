@@ -13,6 +13,12 @@ class Image extends Model
     use HasFactory;
     protected $fillable = ['title', 'slug', 'file', 'dimension', 'user_id', 'is_published','slug'];
 
+    function user(){
+        return $this->belongsTo(User::class);
+    }
+    function uploadDate(){
+        return $this->created_at->diffForHumans();
+    }
 
     public static function makeDirectory()
     {
