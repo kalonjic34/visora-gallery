@@ -2,6 +2,65 @@
 
 body {
     font-family: "Lato", sans-serif;
+    color: #242a27;
+    background: #f7f8f6;
+}
+
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 0.85rem 1rem;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 1px 12px rgba(30, 45, 37, 0.06);
+}
+
+.app-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.app-upload-button,
+.btn-primary {
+    border: 0;
+    border-radius: 0.55rem;
+    background-color: #28664d;
+}
+
+.app-upload-button:hover,
+.btn-primary:hover {
+    background-color: #1e503c;
+}
+
+.gallery-page,
+.image-detail-page {
+    max-width: 1500px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin: 2rem 0 1.5rem;
+}
+
+.gallery-heading h1 {
+    margin-bottom: 0.4rem;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700;
+}
+
+.gallery-eyebrow {
+    margin-bottom: 0.45rem;
+    color: #56806c;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
 }
 
 .gallery-grid {
@@ -12,8 +71,33 @@ body {
 .gallery-item {
     display: inline-block;
     width: 100%;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     break-inside: avoid;
+}
+
+.gallery-card {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.8rem;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(30, 45, 37, 0.08);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(30, 45, 37, 0.14);
+}
+
+.gallery-card > a {
+    display: block;
+    line-height: 0;
+}
+
+.gallery-card .card-img-top {
+    width: 100%;
+    height: auto;
 }
 
 @media (min-width: 576px) {
@@ -41,6 +125,75 @@ body {
     visibility: hidden;
     opacity: 0;
     transition: visibility 0.2s, opacity 0.3s linear;
+}
+
+.form-card {
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.8rem;
+    box-shadow: 0 8px 28px rgba(30, 45, 37, 0.09);
+}
+
+.form-card .card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #edf0ed;
+    background: #fff;
+    font-weight: 700;
+}
+
+.form-card .card-body {
+    padding: 1.5rem;
+}
+
+.form-card .form-control {
+    border-color: #dce3dd;
+    border-radius: 0.5rem;
+}
+
+.form-card .form-control:focus {
+    border-color: #78a68e;
+    box-shadow: 0 0 0 0.2rem rgba(40, 102, 77, 0.14);
+}
+
+.image-container {
+    display: flex;
+    min-height: 300px;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    background: #eef0ed;
+}
+
+.image-container img {
+    max-height: 78vh;
+    border-radius: 0.45rem;
+    object-fit: contain;
+}
+
+.image-metadata {
+    border: 1px solid #e4e9e5;
+    border-radius: 0.65rem;
+    background: #fff;
+}
+
+.image-metadata th,
+.image-metadata td {
+    padding: 0.55rem 0;
+}
+
+.image-metadata th {
+    color: #6b756e;
+    font-weight: 400;
+}
+
+.image-metadata td {
+    text-align: right;
+    font-weight: 700;
+}
+
+.app-footer {
+    background: #fff;
 }
 
 .photo-buttons form {
