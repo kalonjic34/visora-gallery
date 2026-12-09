@@ -1,21 +1,38 @@
-<h1>The gallery</h1>
-<p>A collection of images worth keeping.</p>
-<a href="{{ route('images.create') }}">Add an image</a>
+<x-layout title="discover free images ">
+        <div class="container-fluid gallery-page mt-4">
+            <div class="gallery-heading">
+                <div>
+                    <p class="gallery-eyebrow">VISORA GALLERY</p>
+                    <h1>Find your next favorite image</h1>
+                    <p class="text-muted mb-0">A growing collection of photos shared by creators.</p>
+                </div>
+            </div>
+            @if ($message=session('message'))
+                <x-alert type="success" dismissable>
+                    {{ $component->icon() }}
+                    {{ $message }}
+                </x-alert>
+            @endif
+        <div class="gallery-grid">
+            @foreach ($images as $image)
+            <div class="gallery-item">
+                <div class="card gallery-card">
+                    <a href="{{ $image->permalink() }}"><img src="{{ $image->fileUrl() }}" alt="{{ $image->title }}" class="card-img-top"></a>
 
-@if ($message = session('message'))
-    <div>{{ $message }}</div>
-@endif
+                    <div class="photo-buttons">
+                               <div>
+            <a class="btn btn-sm btn-info me-2" href="{{ $image->route('edit') }}">Edit</a>
+            <x-form action="{{ $image->route('destroy') }}" method="DELETE">
 
-@foreach ($images as $image)
-    <div>
-        <a href="{{ $image->permalink() }}"><img src="{{ $image->fileUrl() }}" alt="{{ $image->title }}" width="300"></a>
-        <div>
-            <a href="{{ $image->route('edit') }}">Edit</a>
-            <form action="{{ $image->route('destroy') }}" method="POST" style="display:inline">
-                @csrf
-                @method('DELETE')
-                <button type="submit" onclick="return confirm('Remove this image from the gallery?')">Remove</button>
-            </form>
+                <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Remove this image from the gallery?')">Remove</button>
+            </x-form>
         </div>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+            {{ $images->links() }}
     </div>
-@endforeach
+
+</x-layout>
