@@ -34,6 +34,18 @@ class User extends Authenticatable
     function images(){
         return $this->hasMany(Image::class);
     }
+    function social(){
+        return $this->hasOne(Social::class)->withDefault();
+    }
+    // function recent_social(){
+    //     return $this->hasOne(Social::class)->latestOfMany();
+    // }
+    // function oldest_social(){
+    //     return $this->hasOne(Social::class)->oldestOfMany();
+    // }
+    // function social_priority(){
+    //     return $this->hasOne(Social::class)->ofMany('priority','min');
+    // }
     function get_images_count(){
         $imagesCount = $this->images()->published()->count();
         return $imagesCount .' '. str()->plural('image',$imagesCount);
