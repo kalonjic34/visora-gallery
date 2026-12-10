@@ -56,7 +56,7 @@ class ImageRequest extends FormRequest
             'title' => $title,
             'file' => $image instanceof Image ? $image->file : null,
             'dimension' => $image instanceof Image ? $image->dimension : null,
-            'user_id' => $image instanceof Image ? $image->user_id : 1,
+            'user_id' => $image instanceof Image ? $image->user_id : null,
             'is_published' => $image instanceof Image ? $image->is_published : true,
         ];
 

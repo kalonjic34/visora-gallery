@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Role;
 use Database\Factories\ImageFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -34,7 +35,12 @@ class Image extends Model
     public function scopePublished($query) {
         return $query->where('is_published',true);
     }
-
+    function scopeVisibleFor($query, User $user){
+        if ($user->role===Role::Admin||$user->role===Role::Editor) {
+            return;
+        }
+        $query->where('user_id',$user->id);
+    }
     function fileUrl(){
         return Storage::url($this->file);
     }
