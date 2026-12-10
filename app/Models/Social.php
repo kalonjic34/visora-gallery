@@ -9,6 +9,14 @@ class Social extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'facebook',
+        'twitter',
+        'instagram',
+        'website',
+        'user_id'
+    ];
+
     function author(){
         return $this->belongsTo(User::class);
     }
