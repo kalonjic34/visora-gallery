@@ -11,9 +11,11 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Session\Store;
+use Illuminate\Support\Facades\Storage;
 use Override;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password','username','profile_image','cover_image','city','country','about_me'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -33,7 +35,33 @@ class User extends Authenticatable
         ];
     }
 
+    public function profileImageUrl() {
+        return Storage::url($this->profile_image?$this->profile_image:"users/user-default.png");
+    }
+    public function coverImageUrl() {
+        return Storage::url($this->cover);
+    }
+    public function hasCoverImage() {
+        return !!$this->cover_image;
+    }
+
+    public function url()
+    {
+        return route('author.show', $this->username);
+    }
+
+    public function inlineProfile()
+    {
+        return collect([
+            $this->name,
+            trim(join("/", [$this->city, $this->country]), "/"),
+            "Member since " . $this->created_at->toFormattedDateString(),
+            $this->getImagesCount()
+        ])->filter()->implode(" • ");
+    }
+
     function updateSettings($data){
+        $this->update($data['user']);
         $this->updateSocialProfile($data['social']);
         $this->updateOption($data['options']);
     }
@@ -46,6 +74,12 @@ class User extends Authenticatable
             ['user_id'=>$this->id],
             $social
         );
+    }
+
+    public static function makeDirectory(){
+        $directory ='users';
+        Storage::makeDirectory($directory);
+        return $directory;
     }
     function images(){
         return $this->hasMany(Image::class);
@@ -69,15 +103,7 @@ class User extends Authenticatable
             ]);
         });
     }
-    // function recent_social(){
-    //     return $this->hasOne(Social::class)->latestOfMany();
-    // }
-    // function oldest_social(){
-    //     return $this->hasOne(Social::class)->oldestOfMany();
-    // }
-    // function social_priority(){
-    //     return $this->hasOne(Social::class)->ofMany('priority','min');
-    // }
+
     function get_images_count(){
         $imagesCount = $this->images()->published()->count();
         return $imagesCount .' '. str()->plural('image',$imagesCount);
