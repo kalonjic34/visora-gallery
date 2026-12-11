@@ -12,11 +12,7 @@
             </a>
         </div>
 
-        @if ($message = session('message'))
-            <x-alert type="success" dismissible>
-                {{ $message }}
-            </x-alert>
-        @endif
+        </x-flash-message>
 
         @if ($images->isEmpty())
             <div class="card form-card mt-4">
